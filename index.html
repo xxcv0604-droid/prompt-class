@@ -36,6 +36,8 @@
   .btn{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;padding:.6em 1.1em;border-radius:12px;border:2px solid var(--ink);color:var(--ink);background:#fff;white-space:nowrap}
   .btn.go{background:var(--ink);color:#fff}
   .btn.go:hover{background:var(--accent);color:#fff}
+  .item.locked{opacity:.62;background:#F7F3EB}
+  .btn.lock{border-color:var(--line);color:var(--sub);background:#EFEADF;cursor:not-allowed}
   footer{margin-top:34px;color:var(--sub);font-size:14px;line-height:1.7}
   @media(max-width:640px){.item{flex-wrap:wrap}.btns{width:100%;justify-content:flex-start}}
 </style>
@@ -52,31 +54,32 @@
       <li>수업 시간에는 해당 회차의 <b>[수업 화면 열기]</b>를 눌러요. 키보드 <b>← →</b> 로 넘기고, <b>F</b> 키로 전체 화면이 돼요.</li>
       <li>수업이 끝나면 마지막 화면의 <b>[오늘 요약 받기]</b> 버튼으로 요약 PDF를 받아 <b>내 메일 · 구글 드라이브 · 네이버 마이박스</b>에 저장해 두세요.</li>
       <li>이 주소를 즐겨찾기(북마크)에 추가해 두면 편해요.</li>
+      <li>수업 화면은 <b>수업 날에 차례로 열려요.</b> 🔒가 붙은 회차는 아직 열리지 않았어요.</li>
     </ul>
   </div>
 
   <div class="group g-chat"><i>챗GPT</i> 1~2회 · 글 AI</div>
   <div class="g-chat">
     <div class="item"><div class="no">1</div><div class="body"><div class="main">챗GPT 시작하기</div><div class="desc">AI와 프롬프트 · 가입 · 구체적으로 말하기 · 틀린 답과 개인정보 조심</div></div><div class="btns"><a class="btn go" href="01일차_챗GPT_시작하기.html">수업 화면 열기</a></div></div>
-    <div class="item"><div class="no">2</div><div class="body"><div class="main">챗GPT로 일 잘 시키기</div><div class="desc">프롬프트 기법 6가지 · 파일·사진 · 검색 · 이미지(포스터)</div></div><div class="btns"><a class="btn go" href="02일차_챗GPT로_일_잘_시키기.html">수업 화면 열기</a></div></div>
+    <div class="item locked"><div class="no">2</div><div class="body"><div class="main">챗GPT로 일 잘 시키기</div><div class="desc">프롬프트 기법 6가지 · 파일·사진 · 검색 · 이미지(포스터)</div></div><div class="btns"><span class="btn lock">🔒 수업 날 열려요</span></div></div>
   </div>
 
   <div class="group g-mj"><i>미드저니</i> 3~5회 · 그림 AI</div>
   <div class="g-mj">
-    <div class="item"><div class="no">3</div><div class="body"><div class="main">미드저니 시작하기</div><div class="desc">요금·가입 · 첫 그림 · 잘 쓰는 요령 · 조명·구도·분위기</div></div><div class="btns"><a class="btn go" href="03일차_미드저니_시작하기.html">수업 화면 열기</a></div></div>
-    <div class="item"><div class="no">4</div><div class="body"><div class="main">미드저니 다듬기와 이미지 참고</div><div class="desc">다듬기 · 파라미터 · 이미지 참고(--iw) · 스타일 참고(--sw)</div></div><div class="btns"><a class="btn go" href="04일차_미드저니_다듬기와_이미지_참고.html">수업 화면 열기</a></div></div>
-    <div class="item"><div class="no">5</div><div class="body"><div class="main">미드저니 나만의 스타일</div><div class="desc">같은 인물 유지 · 편집기 · 개인화 · 무드보드 · 스타일 생성기</div></div><div class="btns"><a class="btn go" href="05일차_미드저니_나만의_스타일.html">수업 화면 열기</a></div></div>
+    <div class="item locked"><div class="no">3</div><div class="body"><div class="main">미드저니 시작하기</div><div class="desc">요금·가입 · 첫 그림 · 잘 쓰는 요령 · 조명·구도·분위기</div></div><div class="btns"><span class="btn lock">🔒 수업 날 열려요</span></div></div>
+    <div class="item locked"><div class="no">4</div><div class="body"><div class="main">미드저니 다듬기와 이미지 참고</div><div class="desc">다듬기 · 파라미터 · 이미지 참고(--iw) · 스타일 참고(--sw)</div></div><div class="btns"><span class="btn lock">🔒 수업 날 열려요</span></div></div>
+    <div class="item locked"><div class="no">5</div><div class="body"><div class="main">미드저니 나만의 스타일</div><div class="desc">같은 인물 유지 · 편집기 · 개인화 · 무드보드 · 스타일 생성기</div></div><div class="btns"><span class="btn lock">🔒 수업 날 열려요</span></div></div>
   </div>
 
   <div class="group g-kl"><i>클링</i> 6~7회 · 영상 AI</div>
   <div class="g-kl">
-    <div class="item"><div class="no">6</div><div class="body"><div class="main">클링 시작하기</div><div class="desc">요금 · 영상 프롬프트 · 그림 움직이기 · 옴니 레퍼런스</div></div><div class="btns"><a class="btn go" href="06일차_클링_시작하기.html">수업 화면 열기</a></div></div>
-    <div class="item"><div class="no">7</div><div class="body"><div class="main">클링 장면 설계</div><div class="desc">툴박스 · 주체 · 멀티샷 · 키프레임 · 15초 영상 화보</div></div><div class="btns"><a class="btn go" href="07일차_클링_장면_설계.html">수업 화면 열기</a></div></div>
+    <div class="item locked"><div class="no">6</div><div class="body"><div class="main">클링 시작하기</div><div class="desc">요금 · 영상 프롬프트 · 그림 움직이기 · 옴니 레퍼런스</div></div><div class="btns"><span class="btn lock">🔒 수업 날 열려요</span></div></div>
+    <div class="item locked"><div class="no">7</div><div class="body"><div class="main">클링 장면 설계</div><div class="desc">툴박스 · 주체 · 멀티샷 · 키프레임 · 15초 영상 화보</div></div><div class="btns"><span class="btn lock">🔒 수업 날 열려요</span></div></div>
   </div>
 
   <div class="group g-cap"><i>캡스톤</i> 8회 · 종합</div>
   <div class="g-cap">
-    <div class="item"><div class="no">8</div><div class="body"><div class="main">나만의 브랜드 프로젝트</div><div class="desc">챗GPT 기획 → 미드저니 시안 → 클링 광고 영상 · 결과물 공유</div></div><div class="btns"><a class="btn go" href="08일차_캡스톤_나만의_브랜드_프로젝트.html">수업 화면 열기</a></div></div>
+    <div class="item locked"><div class="no">8</div><div class="body"><div class="main">나만의 브랜드 프로젝트</div><div class="desc">챗GPT 기획 → 미드저니 시안 → 클링 광고 영상 · 결과물 공유</div></div><div class="btns"><span class="btn lock">🔒 수업 날 열려요</span></div></div>
   </div>
 
   <footer>
