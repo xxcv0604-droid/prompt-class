@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7일차 · 클링 장면 설계</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7F0; --card:#FFFFFF; --ink:#1F2A44; --sub:#5B6478; --line:#E6DFD3;
+    --accent:#E8622C; --accent-soft:#FDE7DC; --ok:#2E7D5B; --ok-soft:#DFF1E8; --code:#F3EEE5;
+    --warn:#B54A3A; --warn-soft:#FBEAE7; --more:#F4F6FA; --more-line:#D9DFEA;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  body{overflow:hidden}
+
+  /* ---------- 슬라이드 ---------- */
+  .deck{position:relative;height:100vh;width:100vw}
+  .slide{position:absolute;inset:0;padding:5vh 6vw 14vh;display:none;flex-direction:column;justify-content:flex-start;overflow-y:auto}
+  .slide.on{display:flex;animation:in .25s ease}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .slide > *{flex-shrink:0}
+  .slide > :first-child{margin-top:auto}
+  .slide > :last-child{margin-bottom:auto}
+
+  .tag{display:inline-block;font-size:clamp(15px,1.5vw,21px);font-weight:600;color:var(--accent);
+    background:var(--accent-soft);padding:.3em .9em;border-radius:999px;margin-bottom:2vh;align-self:flex-start}
+  h1{font-size:clamp(40px,5.2vw,80px);line-height:1.2;margin:0 0 2vh;font-weight:800;letter-spacing:-.02em}
+  h2{font-size:clamp(30px,3.4vw,54px);line-height:1.25;margin:0 0 2.6vh;font-weight:800;letter-spacing:-.02em}
+  h3{font-size:clamp(22px,2.1vw,32px);margin:0 0 1.2vh;line-height:1.3}
+  p,li{font-size:clamp(20px,1.9vw,30px);line-height:1.6}
+  .lead{font-size:clamp(22px,2.2vw,34px);color:var(--sub);margin:0 0 1vh}
+  .big{font-size:clamp(28px,3vw,48px);font-weight:800;line-height:1.4;margin:0}
+  .hl{color:var(--accent)}
+  .muted{color:var(--sub)}
+  .small{font-size:clamp(16px,1.45vw,22px)}
+  ul{margin:0;padding-left:1.2em}
+  li+li{margin-top:.4em}
+  .mt{margin-top:2.6vh}
+
+  .row{display:flex;gap:2.4vw;align-items:stretch;flex-wrap:wrap}
+  .col{flex:1 1 300px;min-width:0}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:2.6vh 2vw}
+  .card p{margin:0}
+  .card.bad{border-color:#E9C6C0}
+  .card.good{border-color:#BFE0CF;background:#FAFFFC}
+  .label{font-size:clamp(16px,1.5vw,23px);font-weight:600;margin-bottom:1vh}
+  .bad .label{color:var(--warn)} .good .label{color:var(--ok)}
+  .callout{background:var(--accent-soft);border-radius:18px;padding:2vh 1.8vw;font-weight:600}
+  .callout.warn{background:var(--warn-soft);color:#7A2E22}
+  .callout.ok{background:var(--ok-soft);color:#1E5A40}
+  .callout p{margin:0}
+
+  /* 자세히 보기 */
+  .more{margin-top:3vh;background:var(--more);border:2px solid var(--more-line);border-radius:20px;padding:2.4vh 2vw}
+  .more-h{font-size:clamp(15px,1.35vw,20px);font-weight:800;color:#3B4A6B;margin:0 0 1.2vh;letter-spacing:.02em}
+  .more p,.more li{font-size:clamp(17px,1.5vw,23px);line-height:1.65}
+  .more p{margin:0 0 1vh}
+  .more p:last-child{margin-bottom:0}
+  .more ul{margin:0 0 1vh}
+  .more .q{border-left:4px solid var(--accent);padding-left:.8em;font-weight:600}
+  .more .src{font-size:clamp(13px,1.1vw,16px);color:var(--sub);margin-top:1.2vh}
+  .more table.t th,.more table.t td{font-size:clamp(15px,1.35vw,20px);padding:1vh 1vw}
+  .more .prompt{padding:1.2vh 1.2vw;margin:0 0 1vh}
+  .more .prompt code{font-size:clamp(16px,1.5vw,22px)}
+  .more .copy{font-size:clamp(14px,1.3vw,19px)}
+  kbd{font-family:inherit;font-size:.9em;background:#fff;border:1.5px solid var(--more-line);border-bottom-width:3px;border-radius:6px;padding:0 .35em}
+
+  /* 오늘 배울 것 */
+  .steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.6vw;margin:0}
+  .steps li{margin:0;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:2.6vh 1.6vw;font-weight:600}
+  .steps .n{display:block;font-size:clamp(34px,3.4vw,52px);font-weight:800;color:var(--accent);line-height:1;margin-bottom:.4em}
+  .steps small{display:block;font-weight:400;color:var(--sub);font-size:.72em;margin-top:.4em}
+
+  /* 번호 단계 */
+  .flow{list-style:none;padding:0;margin:0;counter-reset:f}
+  .flow li{counter-increment:f;position:relative;padding-left:2.3em;margin:0 0 1.8vh}
+  .flow li::before{content:counter(f);position:absolute;left:0;top:.08em;width:1.65em;height:1.65em;border-radius:50%;
+    background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85em}
+  .flow small{display:block;color:var(--sub);font-size:.78em}
+
+  /* 체크리스트 */
+  .check{list-style:none;padding:0;margin:0}
+  .check li{display:flex;gap:.8em;align-items:flex-start;background:var(--card);border:2px solid var(--line);
+    border-radius:18px;padding:2vh 1.6vw;cursor:pointer;user-select:none;margin:0 0 1.6vh}
+  .check .box{flex:none;width:1.3em;height:1.3em;border:3px solid var(--sub);border-radius:8px;margin-top:.15em;
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+  .check li.done{border-color:#BFE0CF;background:var(--ok-soft)}
+  .check li.done .box{background:var(--ok);border-color:var(--ok)}
+  .check li.done .box::after{content:"✓"}
+  .check small{display:block;color:var(--sub);font-size:.78em}
+
+  /* 표 */
+  table.t{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+  .t th,.t td{padding:1.4vh 1.2vw;text-align:left;font-size:clamp(17px,1.6vw,25px);line-height:1.45;border-bottom:1px solid var(--line);vertical-align:top}
+  .t tr:last-child th,.t tr:last-child td{border-bottom:0}
+  .t thead th{background:#F6F1E8;font-weight:800}
+  .t tbody th{font-weight:700;white-space:nowrap}
+  .t .pick{background:#FFF4EC}
+  .t td.c,.t th.c{text-align:center}
+  .badge{display:inline-block;font-size:.7em;font-weight:700;background:var(--accent);color:#fff;border-radius:999px;padding:.1em .6em;vertical-align:middle}
+
+  /* 프롬프트 복사 */
+  .prompt{display:flex;gap:1.2vw;align-items:center;background:var(--code);border:2px solid var(--line);
+    border-radius:18px;padding:1.6vh 1.6vw;margin:0 0 1.6vh}
+  .prompt code{flex:1;font-family:Consolas,"D2Coding",monospace;font-size:clamp(20px,2vw,32px);line-height:1.45;word-break:break-word}
+  .copy{flex:none;font:inherit;font-size:clamp(17px,1.6vw,25px);font-weight:700;border:0;border-radius:14px;
+    padding:.55em 1.05em;background:var(--ink);color:#fff;cursor:pointer}
+  .copy.done{background:var(--ok)}
+  .prompt.long code{font-size:clamp(15px,1.35vw,20px);line-height:1.55;white-space:pre-line}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 1vw}
+
+  /* 디퓨전 그림 */
+  .diff{display:flex;gap:1.4vw;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:2vh}
+  .diff figure{margin:0;text-align:center}
+  .diff .pic{width:clamp(110px,13vw,200px);aspect-ratio:1;border-radius:20px;overflow:hidden;background:#fff;border:2px solid var(--line)}
+  .diff svg{width:100%;height:100%;display:block}
+  .diff figcaption{font-size:clamp(17px,1.5vw,23px);margin-top:1vh;color:var(--sub)}
+  .arrow{font-size:clamp(26px,2.8vw,44px);color:var(--accent);font-weight:800}
+
+  /* 이미지 자리 */
+  .ph{margin:0;border-radius:20px;overflow:hidden;min-height:26vh;display:flex;align-items:center;justify-content:center}
+  .ph img{max-width:100%;max-height:48vh;display:block;border-radius:20px}
+  .ph.res{min-height:0;justify-content:flex-start}
+  .ph.res img{width:100%;max-height:none;border-radius:14px}
+  .ph.shot img{border:2px solid var(--line)}
+  .words{display:flex;flex-wrap:wrap;gap:.6em;margin:0 0 1.6vh}
+  .words span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:.25em .9em;font-size:clamp(16px,1.5vw,23px)}
+  .words b{font-family:Consolas,"D2Coding",monospace;margin-right:.35em}
+
+  /* 사진 두 장 나란히 */
+  .pics{display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;align-items:end}
+  .pics figure{margin:0}
+  .pics .ph.res img{max-height:44vh;width:auto;max-width:100%;margin:0 auto;border-radius:14px;border:2px solid var(--line)}
+  .pics figcaption{text-align:center;font-size:clamp(15px,1.3vw,20px);color:var(--sub);margin-top:.8vh}
+
+  /* 튜링 테스트 그림 */
+  .tt{display:grid;grid-template-columns:1fr auto 1fr;gap:1.6vw;align-items:center;margin:1vh 0 2vh}
+  .tt .who{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:2.2vh 1.4vw;text-align:center}
+  .tt .who .em{font-size:clamp(34px,3.6vw,56px);line-height:1.2}
+  .tt .who b{display:block;font-size:clamp(18px,1.7vw,26px)}
+  .tt .who small{display:block;color:var(--sub);font-size:clamp(14px,1.25vw,19px)}
+  .tt .wall{width:12px;align-self:stretch;border-radius:6px;background:repeating-linear-gradient(180deg,var(--ink) 0 14px,transparent 14px 22px)}
+  .tt .pair{display:grid;gap:1.4vh}
+  .tt .q{grid-column:1/-1;text-align:center;font-weight:800;font-size:clamp(20px,2vw,30px)}
+
+  /* AI 연표 */
+  .tl{list-style:none;margin:0;padding:0;position:relative}
+  .tl::before{content:"";position:absolute;left:5.6em;top:.4em;bottom:.4em;width:4px;background:var(--line);border-radius:2px}
+  .tl li{position:relative;display:grid;grid-template-columns:4.6em 1fr;gap:2em;margin:0 0 1.5vh;font-size:clamp(17px,1.6vw,24px);line-height:1.5}
+  .tl li::after{content:"";position:absolute;left:calc(5.6em - 6px);top:.45em;width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid var(--accent)}
+  .tl .y{font-weight:800;text-align:right;color:var(--accent);font-variant-numeric:tabular-nums}
+  .tl li.cold::after{border-color:#7C8BA8}
+  .tl li.cold .y{color:#7C8BA8}
+  .tl li.now::after{background:var(--accent)}
+  .tl .era{display:inline-block;font-size:.72em;font-weight:700;color:var(--sub);background:#F6F1E8;border-radius:999px;padding:.05em .7em;margin-right:.4em;vertical-align:.1em}
+  @media (max-width:760px){
+    .tt{grid-template-columns:1fr}
+    .tt .wall{width:auto;height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 22px)}
+    .tl::before{left:4.1em}
+    .tl li{grid-template-columns:3.3em 1fr;gap:1.6em}
+    .tl li::after{left:calc(4.1em - 6px)}
+  }
+  .ph.empty{border:3px dashed #D4CABA;background:#F6F1E8;flex-direction:column;padding:3vh 2vw;text-align:center;color:var(--sub)}
+  .ph.empty b{font-size:clamp(19px,1.9vw,28px);color:var(--ink)}
+  .ph.empty span{font-size:clamp(15px,1.3vw,20px);margin-top:1vh}
+
+  /* 마지막 화면 */
+  .sum{list-style:none;padding:0;margin:0 0 3.4vh}
+  .sum li{background:var(--card);border-left:8px solid var(--accent);border-radius:14px;padding:1.6vh 1.6vw;margin:0 0 1.4vh;font-weight:600}
+  .dl{display:inline-flex;align-items:center;gap:.6em;font-size:clamp(26px,2.7vw,42px);font-weight:800;color:#fff;
+    background:var(--accent);padding:.7em 1.4em;border-radius:22px;text-decoration:none;box-shadow:0 8px 0 #B8461B}
+  .dl:active{transform:translateY(4px);box-shadow:0 4px 0 #B8461B}
+  .save{margin-top:3vh;font-size:clamp(19px,1.8vw,28px);color:var(--sub)}
+
+  /* 아래로 더 있어요 표시 */
+  .scrollhint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10vh + 12px);background:var(--ink);color:#fff;
+    font-size:clamp(14px,1.2vw,18px);font-weight:600;padding:.4em 1em;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+  .scrollhint.show{opacity:.85}
+
+  /* ---------- 하단 조작 ---------- */
+  .bar{position:fixed;left:0;right:0;bottom:0;height:10vh;min-height:64px;display:flex;align-items:center;gap:1.2vw;
+    padding:0 3vw;background:rgba(251,247,240,.94);border-top:2px solid var(--line);backdrop-filter:blur(6px);z-index:6}
+  .nav{font:inherit;font-size:clamp(17px,1.6vw,25px);font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);
+    border-radius:14px;padding:.45em 1.05em;cursor:pointer}
+  .nav:disabled{opacity:.3;cursor:default}
+  .prog{flex:1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+  .count{font-size:clamp(15px,1.4vw,21px);color:var(--sub);min-width:4.5em;text-align:center}
+  .tool{font:inherit;font-size:clamp(13px,1.15vw,17px);border:0;background:none;color:var(--sub);cursor:pointer;text-decoration:underline;white-space:nowrap}
+
+  @media (max-width:760px){
+    .slide{padding:4vh 16px 16vh}
+    .bar{gap:8px;padding:0 16px}
+    #fs{display:none}
+    .prompt{flex-direction:column;align-items:stretch}
+    .t th,.t td{padding:8px}
+    .more{padding:16px}
+  }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+<section class="slide">
+  <span class="tag">AI 프롬프트 엔지니어링 · 7일차</span>
+  <h1>영상 <span class="hl">장면을 설계</span>하기</h1>
+  <p class="lead">툴박스 · 주체 라이브러리 · 멀티샷 · 키프레임 · 15초 영상 화보</p>
+  <div class="more">
+    <p class="more-h">📖 오늘은요</p>
+    <ul>
+      <li>지난 시간엔 영상 한 컷을 만들었어요. 오늘은 목적별 기능(툴박스)을 써 보고, <b>여러 컷</b>을 이어 짧은 이야기를 만들어요.</li>
+      <li>같은 인물을 계속 등장시키고(주체 라이브러리), 컷을 나누고(멀티샷), 중요한 장면을 미리 정해요(키프레임).</li>
+      <li>마지막엔 미드저니 + 챗GPT + 클링으로 <b>15초 영상 화보</b>를 만들어요. 다음 시간 캡스톤의 예행연습이에요.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">오늘 배울 것</span>
+  <h2>오늘은 이 다섯 가지를 합니다</h2>
+  <ol class="steps">
+    <li><span class="n">1</span>툴박스<small>모션 컨트롤 · 디지털 휴먼 · 효과음 · 특수 효과</small></li>
+    <li><span class="n">2</span>주체 라이브러리<small>같은 인물·제품을 계속 쓰기</small></li>
+    <li><span class="n">3</span>멀티샷<small>여러 컷을 한 번에</small></li>
+    <li><span class="n">4</span>키프레임<small>중요한 장면을 미리 정하기</small></li>
+    <li><span class="n">5</span>15초 영상 화보<small>미드저니 + 챗GPT + 클링</small></li>
+  </ol>
+  <div class="more">
+    <p class="more-h">📖 지난 시간 복습</p>
+    <ul>
+      <li>클링은 크레딧. 연습은 <b>5초 · 720p</b>로.</li>
+      <li>영상 프롬프트 = 어디서 + 누가 + 무엇을 + 카메라 + 분위기.</li>
+      <li>옴니 레퍼런스는 <b>@번호 + 역할</b>. 넣기 전에 검수!</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">툴박스</span>
+  <h2>목적별 기능 모음 — <span class="hl">툴박스</span></h2>
+  <table class="t">
+    <thead><tr><th>기능</th><th>하는 일</th><th>예시</th></tr></thead>
+    <tbody>
+      <tr class="pick"><th>모션 컨트롤</th><td>참고 영상의 움직임을 내 인물에</td><td>춤추는 캐릭터</td></tr>
+      <tr class="pick"><th>디지털 휴먼</th><td>가상 인물이 말하는 영상</td><td>AI 아나운서, 가상 강사</td></tr>
+      <tr class="pick"><th>특수 효과</th><td>준비된 효과 템플릿 적용</td><td>마법, 불꽃, 직캠</td></tr>
+      <tr><th>립싱크</th><td>음성에 입 모양 맞추기</td><td>노래·말하는 영상</td></tr>
+      <tr><th>스타일 변환</th><td>그림체 바꾸기</td><td>실사 → 애니메이션</td></tr>
+      <tr><th>캐릭터 디자인</th><td>콘셉트 캐릭터 만들기</td><td>브랜드 마스코트</td></tr>
+      <tr><th>화질 개선</th><td>선명하게</td><td>저화질 이미지 개선</td></tr>
+      <tr><th>스토리보드 추론</th><td>이야기를 장면으로 나누기</td><td>광고 영상 기획</td></tr>
+      <tr><th>시점 제어 · 스마트 조명</th><td>각도·빛 바꾸기</td><td>제품 광고 조명</td></tr>
+      <tr><th>이커머스 상세페이지 · 웹 디자인 · AI 화보</th><td>쇼핑몰·홈페이지·화보 이미지</td><td>상품 소개</td></tr>
+      <tr class="pick"><th>텍스트 → 효과음 · 영상 음향</th><td>글이나 영상에 맞는 소리</td><td>빗소리, 파도 소리</td></tr>
+    </tbody>
+  </table>
+  <div class="more">
+    <p class="more-h">📖 자세히</p>
+    <p>툴박스는 글·이미지로 영상 만들기 외에 <b>목적이 분명한 일</b>을 빠르게 하는 메뉴예요. 오늘은 색칠한 네 가지(모션 컨트롤 · 디지털 휴먼 · 특수 효과 · 효과음)를 해 봐요. 메뉴 이름과 개수는 바뀔 수 있어요.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">툴박스 ① 모션 컨트롤</span>
+  <h2>동작은 <span class="hl">영상</span>에서, 겉모습은 <span class="hl">이미지</span>에서</h2>
+  <ol class="flow">
+    <li>참고 영상 올리기 <small>걷기·춤·손 흔들기·점프 등 동작이 담긴 영상</small></li>
+    <li>내 인물 이미지 올리기 <small><b>전신</b>이 나온 이미지가 좋아요</small></li>
+    <li>아래 프롬프트 넣고 생성</li>
+  </ol>
+  <div class="prompt long"><code>Do not change the face, expression, facial expression, body shape and keep the original background intact. Please heal the character's feet. The character should be in the center of the video. Please make the movement natural.</code><button class="copy">복사</button></div>
+  <p class="muted small">얼굴·표정·체형을 바꾸지 말고 원래 배경 유지. 발 부분 보정. 인물은 화면 중앙. 움직임은 자연스럽게.</p>
+  <div class="row mt">
+    <div class="col card bad"><div class="label">Test 1 · 얼굴 클로즈업</div><p>상반신만 보여서 동작이 잘 안 보였어요</p></div>
+    <div class="col card good"><div class="label">Test 2 · 전신 이미지</div><p>미드저니 <b>빠른 편집</b>으로 전신으로 바꾸니 동작이 잘 보였어요</p></div>
+  </div>
+  <div class="prompt mt"><code>a man wearing black boots, full body shot, wide shot</code><button class="copy">복사</button></div>
+  <div class="more">
+    <p class="more-h">📖 자세히</p>
+    <ul>
+      <li>full body shot(전신)이라고 써도 발까지 안 나오면 <b>신발을 묘사</b>하세요(black boots). 신발을 그리려면 발까지 보여야 하니까요. 신입 직원에게 “전신”보다 “신발까지 나오게”가 더 분명한 것과 같아요.</li>
+      <li>⚠️ 참고 영상은 <b>내가 찍었거나 쓸 수 있는 영상</b>만. 다른 사람의 영상·얼굴을 허락 없이 쓰지 않아요.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">툴박스 ② 디지털 휴먼</span>
+  <h2>내가 만든 인물이 <span class="hl">말하는</span> 영상</h2>
+  <ol class="flow">
+    <li>인물 고르기 <small>기본 아바타 또는 내가 만든 인물 이미지 올리기</small></li>
+    <li>대사 넣기 <small>글로 입력하거나 직접 녹음한 음성 올리기</small></li>
+    <li>목소리 · 말 속도 · 감정 고르기</li>
+    <li>표정·몸짓 설명하기 <small>예: 밝게 웃으며 손을 가볍게 흔든다</small></li>
+    <li>생성</li>
+  </ol>
+  <div class="prompt mt"><code>안녕하세요. 오늘은 인공지능을 활용해 나만의 디지털 휴먼을 만드는 방법을 알아보겠습니다. 여러분도 직접 따라 해 보세요!</code><button class="copy">복사</button></div>
+  <figure class="ph" data-src="images/07일차_05_디지털휴먼.png" data-label="디지털 휴먼 영상 한 장면"></figure>
+  <div class="more">
+    <p class="more-h">📖 자세히</p>
+    <ul>
+      <li>쓰임: 가게 안내 영상, 상품 소개, 사내 교육 영상의 가상 진행자.</li>
+      <li>노션 실험에서는 성공작도 있었지만 <b>입 모양이 어색한 실패작</b>도 나왔어요. 여러 번 만들어 고르고, 대사는 짧게 나눠 보세요.</li>
+      <li>실제 사람의 얼굴·목소리로 만들 때는 <b>본인 동의</b>가 꼭 필요해요. 수업에서는 미드저니로 만든 가상 인물을 써요.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">툴박스 ③ 소리 · 효과</span>
+  <h2><span class="hl">효과음</span> 만들기 · <span class="hl">특수 효과</span> 입히기</h2>
+  <div class="label muted">🔊 텍스트로 효과음 만들기</div>
+  <div class="prompt"><code>Gentle ocean waves rolling onto a sandy beach, soft water splashing and slowly receding, peaceful coastal ambience.</code><button class="copy">복사</button></div>
+  <p class="muted small">모래 해변에 잔잔한 파도가 밀려오고, 물이 부드럽게 찰랑이다 빠져나가는 평화로운 바닷가 소리</p>
+  <div class="row mt">
+    <div class="col card"><div class="label">특수 효과</div><p>준비된 <b>효과 템플릿</b>을 고르고 사진이나 영상을 올리면 끝. 프롬프트를 길게 안 써도 돼요.</p><p class="muted small">노션 예시: 야구장 직캠 영상</p></div>
+    <div class="col"><figure class="ph" data-src="images/07일차_06_특수효과.png" data-label="특수 효과 결과 한 장면"></figure></div>
+  </div>
+  <div class="more">
+    <p class="more-h">📖 자세히</p>
+    <ul>
+      <li>효과음은 <b>무슨 소리가 · 어떻게 · 어떤 분위기로</b> 나는지 쓰면 돼요. 빗소리, 발걸음, 컵 내려놓는 소리, 가게 문 종소리 등.</li>
+      <li>소리 없이 만든 영상에 <b>영상 음향 생성</b>으로 어울리는 소리를 나중에 붙일 수도 있어요.</li>
+      <li>특수 효과는 재미있는 SNS 콘텐츠를 빠르게 만들 때 좋아요. 다른 사람 사진에 쓰지 않기!</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">주체 라이브러리</span>
+  <h2>주체 라이브러리 — <span class="hl">한 번 등록</span>, 계속 쓰기</h2>
+  <p>인물 · 캐릭터 · 동물 · 물건 · 옷 · 배경을 <b>등록</b>해 두고, 다른 영상·이미지에서 불러 써요.</p>
+  <table class="t">
+    <tbody>
+      <tr><th>인물 일관성</th><td>여러 장면에서 얼굴 · 머리 · 옷을 유지</td></tr>
+      <tr><th>제품 일관성</th><td>같은 제품을 여러 광고 장면·배경에</td></tr>
+      <tr><th>여러 각도</th><td>정면·옆·뒤 이미지를 함께 등록하면 AI가 모양을 더 잘 이해</td></tr>
+      <tr><th>반복 사용</th><td>매번 이미지를 올리고 설명할 필요가 없음</td></tr>
+      <tr><th>목소리</th><td>인물 주체에 <b>목소리(음색)</b>까지 연결 가능 — 다른 영상에서도 같은 얼굴·같은 목소리</td></tr>
+    </tbody>
+  </table>
+  <div class="more">
+    <p class="more-h">📖 자세히</p>
+    <ul>
+      <li>대표 이미지 <b>1장</b>과 이름만 넣어도, AI가 다른 각도 이미지를 더 만들어 주고 특징 설명도 자동으로 써 줘요.</li>
+      <li>인물 영상을 올리면 겉모습과 <b>원래 목소리</b>를 뽑아 영상 주체로 만들 수도 있어요. 목소리를 연결하지 않을 수도 있어요.</li>
+      <li>프롬프트에서는 <b>【@주체 이름】</b>으로 불러요. 예) 【@바나나 고양이】가 거리를 걷다 【@소녀】와 마주친다.</li>
+      <li>4.0 옴니 레퍼런스는 한 번에 주체 최대 7개(그중 영상 주체 3개)까지 쓸 수 있어요.</li>
+    </ul>
+    <p class="src">출처: 클링 공식 가이드 — 주체 라이브러리 3.0, Kling 4.0 사용 가이드 (2026년 12월 2일 확인)</p>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">비교</span>
+  <h2>옴니 레퍼런스 vs <span class="hl">주체 라이브러리</span></h2>
+  <table class="t">
+    <thead><tr><th></th><th>옴니 레퍼런스</th><th>주체 라이브러리</th></tr></thead>
+    <tbody>
+      <tr><th>목적</th><td>이번 생성에 참고 자료 주기</td><td>주체를 등록해 두고 반복 사용</td></tr>
+      <tr><th>쓰는 법</th><td>생성할 때마다 이미지·영상 올리기</td><td>미리 등록한 주체 불러오기</td></tr>
+      <tr><th>성격</th><td>이번 작업용 참고 자료</td><td>재사용하는 <b>나의 자산</b></td></tr>
+      <tr><th>어울리는 일</th><td>새 장면의 스타일·대상 참고</td><td>같은 인물·제품이 계속 나오는 시리즈</td></tr>
+    </tbody>
+  </table>
+  <div class="more">
+    <p class="more-h">📖 미드저니와 비교하면</p>
+    <ul>
+      <li>옴니 레퍼런스 ≈ 미드저니의 <b>프롬프트 첨부</b>(그때그때 이미지 넣기)</li>
+      <li>주체 라이브러리 ≈ 미드저니의 <b>무드보드·개인화</b>처럼 한 번 만들어 두고 계속 불러 쓰는 것</li>
+      <li>가게 마스코트, 대표 상품, 홍보 모델처럼 <b>자주 나올 대상</b>은 주체로 등록해 두면 편해요.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">실습 · 주체 등록 이미지</span>
+  <h2>미드저니로 <span class="hl">여러 각도</span> 이미지 만들기</h2>
+  <div class="label muted">① 한 장에 세 각도 — 턴어라운드 시트</div>
+  <div class="prompt long"><code>A cheerful girl character with a yellow raincoat and red boots, turnaround sheet, front view, side view and back view, white background, half-body shot, 3-panel split screen</code><button class="copy">복사</button></div>
+  <div class="label muted">② 한 장씩 따로 (빠른 편집으로 같은 인물 유지)</div>
+  <div class="pgrid">
+    <div class="prompt"><code>the same character, front view, full body, white background</code><button class="copy">복사</button></div>
+    <div class="prompt"><code>the same character, side view, full body, white background</code><button class="copy">복사</button></div>
+    <div class="prompt"><code>the same character, back view, full body, white background</code><button class="copy">복사</button></div>
+    <div class="prompt"><code>the same character, close up of the face, white background</code><button class="copy">복사</button></div>
+  </div>
+  <figure class="ph" data-src="images/07일차_09_주체_각도.png" data-label="주체 등록용 여러 각도 이미지"></figure>
+  <div class="more">
+    <p class="more-h">📖 자세히</p>
+    <ul>
+      <li><b>turnaround sheet</b>(턴어라운드 시트)는 캐릭터를 여러 방향에서 본 모습을 한 장에 나란히 그린 설정화예요. 애니메이션·게임 캐릭터 디자인에서 쓰는 말이에요.</li>
+      <li>배경은 <b>흰색</b>, 옷과 색은 모든 장에서 같게. 그래야 AI가 “이게 이 캐릭터의 특징”이라고 정확히 알아요.</li>
+      <li>5회에 만든 가상 인물로 해도 좋아요.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">멀티샷</span>
+  <h2>멀티샷 — 한 번 생성으로 <span class="hl">여러 컷</span></h2>
+  <div class="row">
+    <div class="col card"><div class="label">스마트 샷</div><p>스위치를 켜면 AI가 장면 전환·컷 나누기·카메라 위치를 <b>알아서</b> 계획</p></div>
+    <div class="col card good"><div class="label">커스텀 샷</div><p>스마트 샷을 켠 상태에서 <b>컷 개수와 각 컷 길이</b>를 직접 정하기</p></div>
+  </div>
+  <div class="prompt long mt"><code>Shot 1, profile shot of a man driving a truck, cinematic handheld.
+Shot 2, frontal close up of the man driving the truck, cinematic handheld.
+Shot 3, macro shot of hands on the steering wheel, cinematic handheld.
+Shot 4, macro shot of a weathered photo of a young child lying on the passenger seat, cinematic handheld.</code><button class="copy">복사</button></div>
+  <p class="muted small">컷1 트럭을 모는 남자의 옆모습 · 컷2 정면 클로즈업 · 컷3 핸들을 잡은 손 · 컷4 조수석에 놓인 오래된 아이 사진</p>
+  <figure class="ph" data-src="images/07일차_10_멀티샷_트럭.png" data-label="멀티샷 트럭 영상 — 컷별 장면"></figure>
+  <div class="more">
+    <p class="more-h">📖 자세히</p>
+    <ul>
+      <li>스마트 샷을 끄면 기본으로 <b>한 컷</b>짜리 영상이 나와요.</li>
+      <li>대사가 있는 장면에서도 “카메라가 남자 얼굴로 바뀌며 그가 말한다” 처럼 쓰면 컷이 바뀌며 대화가 이어져요.</li>
+      <li>마지막 컷의 사진 한 장이 이야기를 만들죠? 컷을 나누면 <b>설명 없이도</b> 사연이 전해져요. 영화의 편집처럼요.</li>
+    </ul>
+    <p class="src">출처: 클링 공식 가이드 — 비디오 3.0 사용 가이드(커스텀 샷 예시) (2026년 12월 2일 확인)</p>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">멀티샷 실습</span>
+  <h2>지난 시간 두 사람으로 <span class="hl">세 컷</span> 이야기</h2>
+  <p>지난 시간 미드저니로 만든 여자(@이미지1) · 남자(@이미지2)를 올리고, 스마트 샷 → 커스텀 샷.</p>
+  <div class="prompt long"><code>[숏 1, 2초] 와이드 샷. @이미지1과 @이미지2가 서로 반대 방향에서 서로를 향해 달려온다.
+[숏 2, 2초] 미디엄 샷. 두 사람이 우연히 부딪히며 깜짝 놀란 표정을 짓는다.
+[숏 3, 2초] 클로즈업. 두 사람이 눈을 마주치고 수줍게 미소를 짓는다.</code><button class="copy">복사</button></div>
+  <div class="prompt long"><code>[Shot 1, 2s] Wide shot. @이미지1 and @이미지2 run toward each other from opposite directions.
+[Shot 2, 2s] Medium shot. They accidentally bump into each other and look surprised.
+[Shot 3, 2s] Close-up. They make eye contact and smile shyly.</code><button class="copy">복사</button></div>
+  <figure class="ph" data-src="images/07일차_11_멀티샷_두사람.png" data-label="세 컷 이야기 결과"></figure>
+  <div class="more">
+    <p class="more-h">📖 지난 시간과 비교해 보세요</p>
+    <ul>
+      <li>지난 시간 한 컷 영상에서는 영상이 짧아 남자 얼굴이 안 나왔어요. 컷을 나누니 <b>와이드 → 미디엄 → 클로즈업</b>으로 두 사람이 모두 잘 보여요.</li>
+      <li>한국어·영어 두 가지 중 하나만 넣으면 돼요. 결과를 비교해 보세요.</li>
+      <li>영화 장면 같은 고급 예시는 클링 공식 가이드(비디오 3.0 Omni)에 립스틱 광고, 복서 영상 등이 있어요.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">키프레임</span>
+  <h2>키프레임 — <span class="hl">중요한 장면</span>을 미리 정하기</h2>
+  <p>시작 · 중간 · 마지막 장면을 이미지로 정해 두면, 그 사이의 움직임을 AI가 채워요.</p>
+  <table class="t">
+    <thead><tr><th></th><th>Kling 3.0</th><th>Kling 4.0</th></tr></thead>
+    <tbody>
+      <tr><th>방식</th><td>시작·끝 프레임</td><td>여러 키프레임</td></tr>
+      <tr><th>정할 수 있는 장면</th><td>시작과 끝</td><td>시작 · <b>중간</b> · 끝</td></tr>
+      <tr><th>이미지 수</th><td>2장</td><td><b>최대 10장</b></td></tr>
+      <tr><th>어울리는 일</th><td>간단한 변화 (빈 컵 → 가득 찬 컵)</td><td>여러 단계의 이야기</td></tr>
+    </tbody>
+  </table>
+  <div class="more">
+    <p class="more-h">📖 자세히</p>
+    <ul>
+      <li>키프레임으로 정할 수 있는 것: 3초에 손을 들고 7초에 돌아서기, 6초에 다른 인물 등장, 5초에 날이 어두워지고 10초에 비, 먼 풍경에서 클로즈업으로.</li>
+      <li>4.0에서는 <b>키프레임</b> 입구와 <b>옴니 레퍼런스</b> 입구가 따로 있어요. 키프레임 입구에서는 참고 자료를 올릴 수 없고, 한 작업에서 둘을 섞을 수 없어요.</li>
+      <li>이미지를 넣으면 영상 비율은 <b>첫 번째 키프레임</b>을 따라가요.</li>
+      <li>쓰는 법: “@이미지1을 첫 프레임으로, @이미지2를 끝 프레임으로, 중간에 [과정]을 생성”.</li>
+    </ul>
+    <p class="src">출처: 클링 공식 가이드 — Kling 4.0 사용 가이드 (2026년 12월 2일 확인)</p>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">키프레임 실습 ① (3.0)</span>
+  <h2>빈 잔 → <span class="hl">아이스 라테</span> 따르는 영상</h2>
+  <div class="label muted">① 미드저니: 얼음만 든 유리잔 (시작 장면)</div>
+  <div class="prompt"><code>A clear glass cup for iced latte filled with ice --raw --no water</code><button class="copy">복사</button></div>
+  <p class="muted small">물이 들어가면 미드저니 <b>빠른 편집</b>으로 <code>no coffee, only ice</code>(커피 없이 얼음만)</p>
+  <div class="label muted mt">② 클링: 시작 프레임에 넣고 움직임 쓰기</div>
+  <div class="prompt long"><code>Espresso slowly pours into the glass, blending with the milk and creating beautiful swirling coffee patterns. The liquid gradually fills the glass while the ice cubes gently shift. The coffee and milk form elegant layered patterns. The camera remains fixed. Realistic liquid physics, smooth natural movement, premium beverage commercial style.</code><button class="copy">복사</button></div>
+  <p class="muted small">에스프레소가 천천히 부어지며 우유와 섞여 소용돌이 무늬, 잔이 차오르고 얼음이 살짝 움직임. 카메라 고정. 사실적인 액체, 음료 광고 스타일</p>
+  <div class="row mt">
+    <div class="col"><figure class="ph" data-src="images/07일차_13_얼음잔.png" data-label="얼음만 든 유리잔"></figure></div>
+    <div class="col"><figure class="ph" data-src="images/07일차_13_라테영상.png" data-label="라테 따르는 영상 한 장면"></figure></div>
+  </div>
+  <div class="more">
+    <p class="more-h">📖 자세히</p>
+    <ul>
+      <li>노션 원문의 오타(latter → latte, —raw → --raw)를 고쳤어요.</li>
+      <li><b>The camera remains fixed</b>(카메라 고정): 액체가 움직이는 장면은 카메라까지 움직이면 정신없어요. 움직임은 하나만!</li>
+      <li>더 해 보기: 완성된 라테 그림을 <b>끝 프레임</b>으로도 넣어 보세요. 시작·끝을 모두 정하면 결과가 더 예측 가능해져요.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">15초 영상 화보 ① 키프레임 그림</span>
+  <h2>미드저니로 <span class="hl">다섯 장면</span> 만들기</h2>
+  <p>5회 개인화 비교에 쓴 몽환적인 프롬프트를 이어서 써요. 같은 느낌이 나도록 <b>같은 개인화·무드보드·--sref</b>를 켜고 만드세요.</p>
+  <div class="prompt"><code>A magnificent glass greenhouse floating above soft pink clouds, dreamy pastel fantasy --ar 16:9</code><button class="copy">복사</button></div>
+  <div class="prompt"><code>A pastel flower meadow with a pink rose garden and a fluffy white rabbit, tiny glowing particles, dreamy pastel fantasy --ar 16:9</code><button class="copy">복사</button></div>
+  <div class="prompt"><code>A quiet lake under a giant luminous moon, glowing water lilies floating on the surface, dreamy pastel fantasy --ar 16:9</code><button class="copy">복사</button></div>
+  <div class="prompt"><code>An elegant woman in a flowing white dress standing among large pink roses, soft breeze, dreamy pastel fantasy --ar 16:9</code><button class="copy">복사</button></div>
+  <div class="prompt"><code>A vast field of lavender and pink flowers under a pastel sky with glowing particles, wide view, dreamy pastel fantasy --ar 16:9</code><button class="copy">복사</button></div>
+  <figure class="ph" data-src="images/07일차_14_화보_다섯장면.png" data-label="영상 화보용 다섯 장면"></figure>
+  <div class="more">
+    <p class="more-h">📖 자세히</p>
+    <ul>
+      <li>모든 장면을 같은 비율(16:9)로. 키프레임에서는 첫 그림 비율을 따라가요.</li>
+      <li>5회 퍼뮤테이션으로 한 번에 만들어도 돼요: <code>{A floating glass greenhouse, …} , dreamy pastel fantasy --ar 16:9</code></li>
+      <li>노션 원본에는 여섯 장이 있어요. 장면 수는 자유예요(4.0은 최대 10장).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">15초 영상 화보 ② 챗GPT로 타임라인</span>
+  <h2>챗GPT에게 <span class="hl">초 단위 대본</span> 맡기기</h2>
+  <ol class="flow">
+    <li>챗GPT에 다섯 장면 그림을 <b>순서대로</b> 첨부</li>
+    <li>아래처럼 요청 <small>몇 초짜리인지, 장면마다 몇 초인지</small></li>
+  </ol>
+  <div class="prompt long"><code>첨부한 그림 5장을 순서대로 키프레임으로 써서 클링 4.0으로 15초 영상을 만들려고 해.
+너는 영상 감독이야. 0~3초, 3~6초처럼 3초씩 구간을 나누고,
+각 구간마다 화면 · 움직임 · 카메라 · 다음 장면으로 넘어가는 방법을 영어로 써 줘.
+마지막에 전체 시각 스타일과 움직임 원칙을 덧붙이고, 자막과 글자는 넣지 말라고 써 줘.</code><button class="copy">복사</button></div>
+  <div class="more">
+    <p class="more-h">📖 노션 예시 결과 (그대로 써도 돼요)</p>
+    <div class="prompt long"><code>Create a 15-second cinematic fantasy film showing a magical journey through a dreamy world of floating gardens, pink flowers, glowing stars, and lavender clouds.
+0–3 seconds | Floating Greenhouse: Begin with the glass greenhouse floating above pink clouds. The camera slowly moves forward toward the greenhouse. Clouds drift gently around it, revealing a beautiful flower meadow beyond.
+3–6 seconds | Magical Flower Meadow and Rabbit: Glide smoothly through the pastel flower field filled with tiny glowing particles. Move toward the pink rose garden, where a fluffy white rabbit appears. The rabbit gently raises its head and looks around.
+6–9 seconds | Moonlit Lake: The sparkling particles around the rabbit transform into shimmering reflections on the water. Transition into a peaceful lake beneath a giant luminous moon. The camera glides over the water as glowing water lilies float gently.
+9–12 seconds | Woman in the Rose Garden: The moonlight transforms into glowing flower petals. Reveal an elegant woman in a flowing white dress standing among large pink roses. Her hair and dress move softly in the breeze.
+12–15 seconds | Dreamy Flower World: The camera slowly rises and pulls away from the woman, revealing a vast field of lavender and pink flowers. Glowing particles float through the pastel sky. End with a beautiful wide cinematic view of the magical flower meadow.
+Visual style: Dreamy pastel fantasy, soft pink and lavender tones, ethereal lighting, delicate sparkles, floating petals, gentle clouds, soft atmospheric haze, elegant cinematic camera movements.
+Motion direction: Smooth continuous camera movement, graceful transitions between keyframes, subtle natural movements, no abrupt cuts, no sudden camera shakes. Maintain consistent colors and dreamy atmosphere throughout the video. No subtitles or text.</code><button class="copy">복사</button></div>
+    <p>역할(영상 감독) · 맥락(클링 4.0, 15초) · 순서대로(구간별) — 2회에 배운 기법이 모두 들어 있어요.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">15초 영상 화보 ③ 클링</span>
+  <h2>클링 4.0 <span class="hl">키프레임</span>에 넣고 완성</h2>
+  <ol class="flow">
+    <li>클링 4.0 → <b>키프레임</b> 입구</li>
+    <li>다섯 장면을 순서대로 올리고 시간 위치 정하기 <small>0초 · 3초 · 6초 · 9초 · 15초 근처</small></li>
+    <li>챗GPT가 써 준 대본 붙여 넣기</li>
+    <li>길이 15초 · 720p로 먼저 확인 → 마음에 들면 1080p로</li>
+  </ol>
+  <figure class="ph" data-src="images/07일차_16_영상화보.png" data-label="15초 영상 화보 한 장면"></figure>
+  <div class="more">
+    <p class="more-h">📖 공식 안내의 프롬프트 틀</p>
+    <table class="t">
+      <tbody>
+        <tr><th>소재 역할</th><td>@이미지1은 ___ , ___ 을 유지 / @비디오1의 ___ 참고</td></tr>
+        <tr><th>전체 설정</th><td>장면과 질감 · 시각 스타일 · 카메라 톤</td></tr>
+        <tr><th>구간별 사건</th><td>0–X초: 화면 + 동작 + 감정 / X–Y초: 카메라 + 디테일 / Y–끝: 마무리 화면</td></tr>
+        <tr><th>소리</th><td>누가 무엇을 말하는지 · 내레이션 · 환경음 · 배경 음악 · 효과음</td></tr>
+      </tbody>
+    </table>
+    <p>노션 대본도 이 틀과 거의 같아요. 길고 복잡한 프롬프트일수록 이렇게 <b>칸을 나눠</b> 쓰면 AI도 사람도 읽기 쉬워요.</p>
+    <p class="src">출처: 클링 공식 가이드 — Kling 4.0 사용 가이드 (2026년 12월 2일 확인)</p>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">오늘 정리</span>
+  <h2>오늘 꼭 기억할 세 가지</h2>
+  <ul class="sum">
+    <li><b>툴박스</b>는 목적이 분명한 일을 빠르게. 모션 컨트롤은 동작은 영상에서, 겉모습은 이미지에서.</li>
+    <li>자주 나올 인물·제품은 <b>주체 라이브러리</b>에 등록 — 여러 각도 이미지로, 목소리까지.</li>
+    <li>이야기는 <b>멀티샷</b>(컷 나누기)과 <b>키프레임</b>(중요한 장면 미리 정하기)으로. 긴 프롬프트는 <span class="hl">구간별로 칸을 나눠</span>.</li>
+  </ul>
+  <div><a class="dl" href="07일차_클링_장면_설계_요약.pdf" download>📄 오늘 요약 받기</a></div>
+  <p class="save">받은 파일은 <b>내 메일 · 구글 드라이브 · 네이버 마이박스</b> 중 한 곳에 꼭 저장해 두세요.</p>
+  <div class="more">
+    <p class="more-h">📖 다음 시간에는 — 캡스톤</p>
+    <ul>
+      <li>챗GPT로 기획 → 미드저니로 제품·포스터 → 클링으로 광고 영상, <b>나만의 브랜드 프로젝트</b>를 완성하고 발표해요.</li>
+      <li>숙제(선택): 만들고 싶은 가상 제품이나 내 가게·모임 하나를 정해 오세요(향수, 전통차, 디저트, 문구 …).</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<div class="scrollhint" id="hint">▼ 아래로 내리면 설명이 더 있어요</div>
+
+<nav class="bar">
+  <button class="nav" id="prev">◀ 이전</button>
+  <div class="prog"><i id="progBar"></i></div>
+  <span class="count" id="count"></span>
+  <button class="nav" id="next">다음 ▶</button>
+  <button class="tool" id="fs" title="단축키 F">전체 화면</button>
+</nav>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  const bar = document.getElementById('progBar'), count = document.getElementById('count');
+  const hint = document.getElementById('hint');
+  let i = 0;
+  try { const h = parseInt(location.hash.slice(1), 10); if (h >= 1 && h <= slides.length) i = h - 1; } catch (e) {}
+
+  function updateHint() {
+    const s = slides[i];
+    hint.classList.toggle('show', s.scrollHeight - s.clientHeight - s.scrollTop > 40);
+  }
+  slides.forEach(s => s.addEventListener('scroll', updateHint));
+  window.addEventListener('resize', updateHint);
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    slides[i].scrollTop = 0;
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (i + 1));
+    requestAnimationFrame(updateHint);
+  }
+  window.addEventListener('hashchange', () => {
+    const h = parseInt(location.hash.slice(1), 10);
+    if (h >= 1 && h <= slides.length && h - 1 !== i) show(h - 1);
+  });
+  prev.onclick = () => show(i - 1);
+  next.onclick = () => show(i + 1);
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+    if (e.key === 'f' || e.key === 'F') toggleFs();
+  });
+  function toggleFs() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+  document.getElementById('fs').onclick = toggleFs;
+
+  // 체크리스트
+  document.querySelectorAll('.check li').forEach(li => li.onclick = () => li.classList.toggle('done'));
+
+  // 복사 버튼
+  document.querySelectorAll('.copy').forEach(btn => btn.onclick = async () => {
+    const text = btn.previousElementSibling.textContent.trim();
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+      t.select(); document.execCommand('copy'); t.remove();
+    }
+    btn.textContent = '복사됨 ✓'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('done'); }, 1600);
+  });
+
+  // 이미지 자리: images 폴더에 파일이 있으면 보여 주고, 없으면 넣을 자리를 표시
+  document.querySelectorAll('.ph').forEach(f => {
+    const img = new Image();
+    img.alt = f.dataset.label;
+    img.onload = () => { f.classList.remove('empty'); f.appendChild(img); updateHint(); };
+    img.onerror = () => {
+      if (f.dataset.embed && !img.dataset.fb) { img.dataset.fb = 1; img.src = f.dataset.embed; return; }
+      f.classList.add('empty');
+      f.innerHTML = '<b>📷 ' + f.dataset.label + '</b><span>이 자리에 넣을 파일: ' + f.dataset.src + '</span>';
+    };
+    img.src = f.dataset.src;
+  });
+
+  // 디퓨전: 같은 꽃 그림을 점점 덜 흐리게
+  const flower = blur => `<svg viewBox="0 0 100 100"><defs><filter id="b${blur}"><feGaussianBlur stdDeviation="${blur}"/></filter></defs>
+    <rect width="100" height="100" fill="#CFE6F5"/>
+    <g filter="url(#b${blur})">
+      <rect y="70" width="100" height="30" fill="#8CC084"/>
+      <path d="M50 88 C50 75 50 65 50 55" stroke="#3F7D3A" stroke-width="3" fill="none"/>
+      ${[0,72,144,216,288].map(a => `<ellipse cx="50" cy="34" rx="11" ry="17" fill="#F07A3A" transform="rotate(${a} 50 50)"/>`).join('')}
+      <circle cx="50" cy="50" r="9" fill="#F6C343"/>
+    </g></svg>`;
+  const steps = [[14,'처음'],[7,''],[3,''],[0,'완성']];
+  const diffEl = document.getElementById('diff');
+  if (diffEl) diffEl.innerHTML = steps.map((s, k) =>
+    (k ? '<span class="arrow">→</span>' : '') +
+    `<figure><div class="pic">${flower(s[0])}</div><figcaption>${s[1] || '&nbsp;'}</figcaption></figure>`).join('');
+
+  show(i);
+})();
+</script>
+</body>
+</html>
