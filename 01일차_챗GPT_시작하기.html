@@ -100,6 +100,10 @@
   .t thead th{background:#F6F1E8;font-weight:800}
   .t tbody th{font-weight:700;white-space:nowrap}
   .t .pick{background:#FFF4EC}
+  details{margin-top:.8vh;font-size:.9em}
+  summary{cursor:pointer;color:var(--accent);font-weight:600}
+  details[open] summary{margin-bottom:.4vh}
+  details[open]{background:var(--ok-soft);border-radius:10px;padding:.6vh 1vw}
   .t td.c,.t th.c{text-align:center}
   .badge{display:inline-block;font-size:.7em;font-weight:700;background:var(--accent);color:#fff;border-radius:999px;padding:.1em .6em;vertical-align:middle}
 
@@ -238,9 +242,10 @@
     <p class="more-h">📖 오늘 할 것</p>
     <ol>
       <li>AI는 어디서 왔고, 어떻게 말을 알아들을까</li>
-      <li>챗GPT 가입하고 화면 둘러보기</li>
+      <li>챗GPT 가입하고 화면 둘러보기 · 휴대폰에서 말로 물어보기</li>
       <li>구체적으로 말하기 · 대화로 다듬기</li>
-      <li>챗GPT를 쓸 때 조심할 것</li>
+      <li>챗GPT를 쓸 때 조심할 것 · 틀린 답 찾기</li>
+      <li>내 생활에 써 보기 · 퀴즈로 확인</li>
     </ol>
   </div>
 </section>
@@ -495,6 +500,33 @@
 </section>
 
 <section class="slide">
+  <span class="tag">휴대폰에서도 쓰기</span>
+  <h2>휴대폰 앱으로 <span class="hl">말로</span> 물어보기</h2>
+  <ol class="flow">
+    <li>앱 스토어(아이폰) 또는 플레이 스토어(안드로이드)에서 <b>ChatGPT</b> 검색 → 설치 <small>만든 곳이 <b>OpenAI</b>인지 꼭 확인</small></li>
+    <li>앱을 열고 <b>컴퓨터에서 가입한 같은 계정</b>으로 로그인 <small>Google 계정으로 가입했다면 [Google 계정으로 계속하기]</small></li>
+    <li>입력창 오른쪽 <b>마이크(🎤)</b>를 누르고 말하기 → 글자로 바뀌어 입력돼요</li>
+    <li>오른쪽 끝의 <b>파란 음성 버튼</b>을 누르면 챗GPT와 <b>말로 주고받는 대화</b>가 돼요 <small>무료 계정은 횟수 제한이 있어요</small></li>
+  </ol>
+  <div class="label muted mt">🎤 말로 해 보세요</div>
+  <div class="pgrid">
+    <div class="prompt"><code>냉장고에 두부랑 계란이 있어. 오늘 저녁에 간단하게 해 먹을 반찬 세 가지만 알려 줘.</code><button class="copy">복사</button></div>
+    <div class="prompt"><code>내일 아침 출근길에 읽을 만한 짧은 명언 세 개를 뜻과 함께 알려 줘.</code><button class="copy">복사</button></div>
+  </div>
+  <div class="more">
+    <p class="more-h">📖 자세히</p>
+    <ul>
+      <li>같은 계정이면 컴퓨터에서 하던 대화를 휴대폰에서도 볼 수 있어요. 대화 목록이 이어져요.</li>
+      <li>타자가 느려서 불편했다면 <b>말로 하는 게 훨씬 빨라요.</b> 길게 부탁할 때 특히 편해요.</li>
+      <li>조용한 곳에서 또박또박 말해 주세요. 잘못 알아들으면 입력창의 글자를 눌러서 고치면 돼요. 주변에 다른 사람이 들을 수 있는 곳에서는 <b>개인정보를 말하지 마세요.</b></li>
+      <li>음성 대화는 무료 계정에서 <b>횟수에 제한</b>이 있어요. 한도에 걸리면 안내가 뜨고, 글로 입력하는 건 계속 쓸 수 있어요.</li>
+    </ul>
+    <p class="q">※ 앱 화면과 버튼 모양은 휴대폰 종류와 버전에 따라 달라요.</p>
+    <p class="src">출처: ChatGPT 요금제 페이지(“제한된 음성 채팅”, 웹 및 모바일 이용) (2026년 12월 8일 확인)</p>
+  </div>
+</section>
+
+<section class="slide">
   <span class="tag">첫 대화</span>
   <h2>짧게 vs <span class="hl">구체적으로</span>, 직접 비교해 봐요</h2>
   <div class="label muted">① 먼저 짧게</div>
@@ -596,6 +628,33 @@
 </section>
 
 <section class="slide">
+  <span class="tag">실습 · 틀린 답 찾기</span>
+  <h2>내가 잘 아는 것으로 <span class="hl">틀린 답</span> 찾기</h2>
+  <ol class="flow">
+    <li>내가 <b>잘 아는 것 세 가지</b>를 정해요 <small>우리 동네 · 우리 가게(직장) · 좋아하는 취미나 사람</small></li>
+    <li>아래 프롬프트의 [ ]만 바꿔서 챗GPT에게 물어봐요</li>
+    <li>답에서 <b>맞는 것 · 틀린 것 · 지어낸 것</b>을 찾아 표시해요</li>
+    <li>마지막 프롬프트로 챗GPT가 스스로 점검하게 해요</li>
+  </ol>
+  <div class="pgrid mt">
+    <div class="prompt"><code>[우리 동네 이름]에 대해 아는 대로 소개해 줘. 유명한 곳, 역사, 맛집을 알려 줘.</code><button class="copy">복사</button></div>
+    <div class="prompt"><code>[우리 가게나 회사 이름]은 어떤 곳인지 알려 줘.</code><button class="copy">복사</button></div>
+    <div class="prompt"><code>[내가 좋아하는 취미나 사람]에 대해 최근 소식을 알려 줘.</code><button class="copy">복사</button></div>
+    <div class="prompt"><code>방금 답 중에서 확실하지 않은 부분은 표시해 줘. 모르는 건 모른다고 말해 줘.</code><button class="copy">복사</button></div>
+  </div>
+  <div class="more">
+    <p class="more-h">📖 결과를 읽는 법</p>
+    <ul>
+      <li>작은 동네·가게나 최근 소식일수록 <b>틀리거나 지어낸 내용</b>이 잘 나와요. 챗GPT는 모르는 것도 아는 것처럼 매끄럽게 말해요.</li>
+      <li>틀린 곳을 짚어 주면 사과하고 고쳐 줘요. 그래도 <b>또 틀릴 수 있어서</b> 고친 답도 확인해야 해요.</li>
+      <li>마지막 프롬프트처럼 “모르면 모른다고 해”라고 시키면 지어내는 일이 <b>줄어들 수 있어요.</b> 완전히 없어지지는 않아요.</li>
+      <li>최신 정보는 “<b>검색해서</b>, 출처 링크도”라고 부탁하고, 링크를 열어 직접 확인하세요.</li>
+      <li>옆 사람과 서로의 결과를 비교해 보세요. 누가 가장 황당한 답을 받았을까요?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
   <span class="tag">조심할 것 ②</span>
   <h2>넣으면 안 되는 <span class="hl">개인정보</span></h2>
   <ul class="check">
@@ -634,6 +693,65 @@
       <li>예시 그대로 한 번 돌리고, 그다음엔 <b>내 상황</b>으로 바꿔서 해 보세요.</li>
       <li>결과를 받으면 “대화로 다듬기” 문장으로 두 번 이상 고쳐 보세요.</li>
       <li>먼저 끝난 분은 대상만 바꿔 보세요(30~50대 → 20대 대학생). 말투가 어떻게 바뀌나요?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">실습 · 내 생활에 써 보기</span>
+  <h2>내 하루에 <span class="hl">바로 쓰는</span> 부탁 여덟 가지</h2>
+  <p>마음에 드는 것을 골라, [ ]와 내용을 <b>내 상황</b>으로 바꿔서 해 보세요.</p>
+  <div class="label muted">🍳 요리 · ✈️ 여행</div>
+  <div class="pgrid">
+    <div class="prompt"><code>냉장고에 두부, 애호박, 계란, 양파가 있어. 20분 안에 만들 수 있는 저녁 반찬 3가지를 재료와 순서로 알려 줘.</code><button class="copy">복사</button></div>
+    <div class="prompt"><code>부모님과 함께 가는 1박 2일 강릉 여행 일정을 짜 줘. 많이 걷지 않고, 맛집 위주로, 시간표로 정리해 줘.</code><button class="copy">복사</button></div>
+  </div>
+  <div class="label muted mt">📄 서류 · ✉️ 안부 · 🗣️ 번역</div>
+  <div class="pgrid">
+    <div class="prompt"><code>아래 안내문을 처음 보는 사람도 이해하게 쉬운 말로 풀어 쓰고, 내가 해야 할 일만 따로 정리해 줘.
+[안내문 붙여 넣기]</code><button class="copy">복사</button></div>
+    <div class="prompt"><code>오랜만에 연락하는 옛 직장 동료에게 보낼 안부 문자를 부담스럽지 않게 3줄로 써 줘.</code><button class="copy">복사</button></div>
+    <div class="prompt"><code>다음 문장을 영어로 번역하고, 정중한 버전과 편한 버전 두 가지로 알려 줘.
+[문장]</code><button class="copy">복사</button></div>
+  </div>
+  <div class="label muted mt">💡 아이디어 · 🎁 선물 · 📊 정리</div>
+  <div class="pgrid">
+    <div class="prompt"><code>우리 동호회 정기 모임을 더 재미있게 만들 아이디어 7가지를 비용이 적게 드는 순서로 알려 줘.</code><button class="copy">복사</button></div>
+    <div class="prompt"><code>직장 상사에게 드릴 3만 원 이하 감사 선물 5가지를 이유와 함께 알려 줘.</code><button class="copy">복사</button></div>
+    <div class="prompt"><code>다음 한 달 지출 내역을 항목별로 합계 내고, 줄일 수 있는 항목 3개를 제안해 줘.
+[내역 붙여 넣기]</code><button class="copy">복사</button></div>
+  </div>
+  <div class="more">
+    <p class="more-h">📖 진행 팁</p>
+    <ul>
+      <li>결과가 나오면 <b>대화로 다듬기</b>를 두 번 이상 해 보세요. (“더 짧게”, “더 친근하게”, “표로 바꿔 줘”)</li>
+      <li>먼저 끝난 분은 같은 부탁을 <b>대상만 바꿔서</b> 다시 해 보세요. (예: 선물을 받는 사람을 후배, 거래처 사장님으로)</li>
+      <li>건강 · 세금 · 법률은 <b>참고만</b> 하고, 중요한 결정은 꼭 전문가나 공식 기관에 확인하세요.</li>
+      <li>잘 나온 프롬프트는 메모장이나 휴대폰 메모에 저장해 두면 다음에 또 쓸 수 있어요.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">오늘 확인</span>
+  <h2>오늘 배운 것, <span class="hl">퀴즈</span>로 확인해요</h2>
+  <table class="t">
+    <tbody>
+      <tr><th>1</th><td>둘 중 더 <b>구체적인</b> 부탁은?<br>ㄱ. “송년회 안내문 써 줘.”<br>ㄴ. “걷기 모임 회원 20명에게 보낼 12월 20일 송년회 안내 문자를 5줄로 따뜻하게 써 줘.”
+        <details><summary>정답 보기</summary><b>ㄴ.</b> 대상 · 목적 · 날짜(사실) · 형식 · 말투가 들어 있어서 바로 쓸 수 있는 글이 나와요.</details></td></tr>
+      <tr><th>2</th><td>챗GPT가 알려 준 가게 영업시간을 <b>그대로 믿어도</b> 될까요?
+        <details><summary>정답 보기</summary><b>아니요.</b> 그럴듯하게 틀릴 수 있어요. “검색해서, 출처 링크도”라고 부탁하고, 링크나 전화로 확인해요.</details></td></tr>
+      <tr><th>3</th><td>답이 너무 길어서 마음에 안 들 때, <b>가장 좋은 방법</b>은?
+        <details><summary>정답 보기</summary>같은 대화에서 <b>“3줄로 줄여 줘”</b>처럼 이어서 고치기. 마음에 안 들면 [다시 생성]도 있어요.</details></td></tr>
+      <tr><th>4</th><td>챗GPT에 <b>넣으면 안 되는 것</b> 세 가지는?
+        <details><summary>정답 보기</summary>주민등록번호 · 카드·계좌 번호 · 비밀번호, 다른 사람의 이름·연락처·주소, 회사 내부 자료예요.</details></td></tr>
+    </tbody>
+  </table>
+  <div class="more">
+    <p class="more-h">📖 풀어 보고 나서</p>
+    <ul>
+      <li>정답을 가리고 먼저 옆 사람과 이야기해 본 뒤에 [정답 보기]를 눌러 보세요.</li>
+      <li>헷갈린 문제가 있으면 앞 화면으로 돌아가서 다시 확인해요. (← 키)</li>
     </ul>
   </div>
 </section>
