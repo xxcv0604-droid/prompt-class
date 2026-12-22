@@ -107,6 +107,9 @@
   .prompt{display:flex;gap:1.2vw;align-items:center;background:var(--code);border:2px solid var(--line);
     border-radius:18px;padding:1.6vh 1.6vw;margin:0 0 1.6vh}
   .ko{margin:-.3vh 0 1.4vh .8vw;color:#7A6F63;font-size:clamp(15px,1.35vw,20px);line-height:1.5;word-break:keep-all}
+  .fill td[contenteditable]{min-height:3.2em;background:#fff;cursor:text;vertical-align:top;white-space:pre-wrap;word-break:break-word}
+  .fill td[contenteditable]:empty:before{content:attr(data-ph);color:#B8AE9E}
+  .fill td[contenteditable]:focus{outline:3px solid var(--accent,#E8683A);outline-offset:-3px;border-radius:6px}
   .prompt code{flex:1;font-family:Consolas,"D2Coding",monospace;font-size:clamp(20px,2vw,32px);line-height:1.45;word-break:break-word}
   .copy{flex:none;font:inherit;font-size:clamp(17px,1.6vw,25px);font-weight:700;border:0;border-radius:14px;
     padding:.55em 1.05em;background:var(--ink);color:#fff;cursor:pointer}
@@ -930,12 +933,12 @@
 <section class="slide">
   <span class="tag">개인 실습 미션 ②</span>
   <h2>기록하고 <span class="hl">스스로 점검</span>해 보세요</h2>
-  <table class="t">
+  <table class="t fill">
     <thead><tr><th>번호</th><th>내가 쓴 프롬프트</th><th>바꾼 점</th><th>결과(비슷한 정도)</th></tr></thead>
     <tbody>
-      <tr><th>1</th><td>&nbsp;</td><td>처음</td><td>&nbsp;</td></tr>
-      <tr><th>2</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-      <tr><th>3</th><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><th>1</th><td contenteditable="true" data-k="r1c1" data-ph="여기를 눌러 쓰세요"></td><td>처음</td><td contenteditable="true" data-k="r1c3" data-ph="예) 70% 비슷"></td></tr>
+      <tr><th>2</th><td contenteditable="true" data-k="r2c1" data-ph="여기를 눌러 쓰세요"></td><td contenteditable="true" data-k="r2c2" data-ph="무엇을 바꿨나요?"></td><td contenteditable="true" data-k="r2c3" data-ph="결과는?"></td></tr>
+      <tr><th>3</th><td contenteditable="true" data-k="r3c1" data-ph="여기를 눌러 쓰세요"></td><td contenteditable="true" data-k="r3c2" data-ph="무엇을 바꿨나요?"></td><td contenteditable="true" data-k="r3c3" data-ph="결과는?"></td></tr>
     </tbody>
   </table>
   <h3 class="mt">목표 그림과 내 그림, 같은가요?</h3>
@@ -1061,6 +1064,7 @@
   prev.onclick = () => show(i - 1);
   next.onclick = () => show(i + 1);
   document.addEventListener('keydown', e => {
+    if (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); show(i + 1); }
     if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
     if (e.key === 'Home') show(0);
@@ -1072,6 +1076,15 @@
     else document.exitFullscreen?.();
   }
   document.getElementById('fs').onclick = toggleFs;
+
+
+  // 내가 쓴 표 칸 저장(새로고침해도 남도록)
+  document.querySelectorAll('.fill td[contenteditable]').forEach(td => {
+    const key = 'pc3_' + td.dataset.k;
+    try { const v = localStorage.getItem(key); if (v) td.textContent = v; } catch (e) {}
+    td.addEventListener('input', () => { try { localStorage.setItem(key, td.textContent); } catch (e) {} });
+    td.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text')); });
+  });
 
   // 체크리스트
   document.querySelectorAll('.check li').forEach(li => li.onclick = () => li.classList.toggle('done'));
