@@ -207,7 +207,7 @@
 <section class="slide">
   <span class="tag">AI 프롬프트 엔지니어링 · 5일차</span>
   <h1>같은 인물을 유지하고,<br>나만의 <span class="hl">스타일</span> 만들기</h1>
-  <p class="lead">프롬프트 첨부 · 편집기 · 개인화 · 퍼뮤테이션 · 무드보드 · 스타일 생성기</p>
+  <p class="lead">프롬프트로 편집 · 편집기 · 개인화 · 퍼뮤테이션 · 무드보드 · 스타일 생성기</p>
   <div class="more">
     <p class="more-h">📖 오늘은요</p>
     <ul>
@@ -221,7 +221,7 @@
   <span class="tag">오늘 배울 것</span>
   <h2>오늘은 이 다섯 가지를 합니다</h2>
   <ol class="steps">
-    <li><span class="n">1</span>같은 인물·물건 유지<small>프롬프트 첨부 · 가상 인물 만들기</small></li>
+    <li><span class="n">1</span>같은 인물·물건 유지<small>프롬프트로 편집 · 가상 인물 만들기</small></li>
     <li><span class="n">2</span>편집기<small>지우고 다시 그리기 · 배경 바꾸기</small></li>
     <li><span class="n">3</span>개인화<small>내 취향 학습 · --p</small></li>
     <li><span class="n">4</span>여러 개 한 번에 · 스타일 통일<small>퍼뮤테이션 · 무드보드 · 스타일 생성기</small></li>
@@ -239,7 +239,7 @@
 
 <section class="slide">
   <span class="tag">같은 인물·물건 유지하기</span>
-  <h2>지금 버전(V8.2)에서는 <span class="hl">프롬프트 첨부</span></h2>
+  <h2>지금 버전(V9)에서는 <span class="hl">프롬프트로 편집</span></h2>
   <table class="t">
     <tbody>
       <tr><th>무엇을 하나</th><td>넣은 이미지 속 <b>인물·물건을 유지</b>하며 새 장면 만들기 · 글로 고치기 · 여러 이미지 합치기</td></tr>
@@ -252,17 +252,17 @@
   <div class="more">
     <p class="more-h">📖 자세히</p>
     <ul>
-      <li>이미지 창에서 이미지를 <b>프롬프트 첨부(Attach to prompt)</b> 칸에 끌어다 놓아요.</li>
-      <li>이미 만든 그림이라면 그림을 열고 생성 작업의 <b>빠른 편집</b>을 누르면 입력창에 바로 붙어요.</li>
-      <li>미드저니는 이것을 <b>편집 모델(Edit Model)</b>이라고 불러요. 예전 버전의 <b>옴니 레퍼런스</b>와 <b>캐릭터 참고</b>를 대신하는 기능이에요(V8.1 · V8.2에서 사용).</li>
+      <li>입력창 아래 <b>첨부 파일 [+]</b>에서 이미지를 고르고 <b>“프롬프트로 편집”</b>에 체크해요(처음부터 체크돼 있어요).</li>
+      <li>이미 만든 그림이라면 그림을 열고 생성 작업 아래 <b>“변경할 내용을 설명하세요”</b> 칸에 바꿀 내용을 쓰면 돼요.</li>
+      <li>미드저니는 이것을 <b>편집 모델(Edit Model)</b>이라고 불러요. 예전 버전의 <b>옴니 레퍼런스</b>와 <b>캐릭터 참고</b>를 대신하는 기능이에요(V8.1 이상. V9 그림은 V8.2 편집 모델이 해요).</li>
       <li>⚠️ --tile과는 함께 쓸 수 없고, 이렇게 만든 결과는 리믹스가 안 돼요.</li>
     </ul>
-    <p class="src">출처: 미드저니 공식 도움말 — Edit Model, Version (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Edit Model, Version (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
 <section class="slide">
-  <span class="tag">프롬프트 첨부 예시 ①</span>
+  <span class="tag">프롬프트로 편집 예시 ①</span>
   <h2>AI가 잘못 알아본 건 <span class="hl">이름을 불러</span> 주기</h2>
   <div class="pgrid">
     <div class="prompt"><code>a girl running at the shopping mall</code><button class="copy">복사</button></div>
@@ -284,9 +284,9 @@
 </section>
 
 <section class="slide">
-  <span class="tag">프롬프트 첨부 예시 ②</span>
+  <span class="tag">프롬프트로 편집 예시 ②</span>
   <h2>사람 + 옷 이미지를 <span class="hl">합치기</span></h2>
-  <p>남자 사진 1장 + 체크 셔츠 사진 1장을 프롬프트 첨부에 함께 넣어요.</p>
+  <p>남자 사진 1장 + 체크 셔츠 사진 1장을 프롬프트로 편집에 함께 넣어요.</p>
   <div class="prompt long"><code>A man wearing a blue check shirt and white pants, white inner shirt, watching his phone, on the beach --ar 1:1</code><button class="copy">복사</button></div>
   <p class="muted small">파란 체크 셔츠에 흰 바지, 안에는 흰 셔츠 — 해변에서 휴대폰을 보는 남자, 정사각형</p>
   <figure class="ph" data-src="images/05일차_05_첨부_사람셔츠.png" data-label="남자 + 셔츠 이미지 첨부 결과"></figure>
@@ -301,7 +301,7 @@
 </section>
 
 <section class="slide">
-  <span class="tag">프롬프트 첨부 예시 ③</span>
+  <span class="tag">프롬프트로 편집 예시 ③</span>
   <h2>시점 바꾸기 · <span class="hl">제품</span> 입히기</h2>
   <div class="pgrid">
     <div class="prompt"><code>let's see this image from behind</code><button class="copy">복사</button></div>
@@ -320,7 +320,7 @@
       <li>여러 인물의 특징이 섞이면, 인물들을 <b>한 장의 이미지</b>로 합쳐서 넣으면 도움이 돼요.</li>
     </ul>
     <div class="prompt"><code>Product photo of a patterned dress, white background</code><button class="copy">복사</button></div>
-    <p class="src">출처: 미드저니 공식 도움말 — Edit Model (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Edit Model (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -340,7 +340,7 @@
       <li>평범한 프롬프트도 필터에 막힐 때가 있어요. <b>막힌 작업은 GPU 시간이 차감되지 않아요.</b> 단어를 바꿔 다시 시도하세요.</li>
       <li>그래서 오늘 실습은 <b>미드저니로 만든 가상의 인물</b>로 해요.</li>
     </ul>
-    <p class="src">출처: 미드저니 공식 도움말 — Omni Reference(외부 이미지 안내) (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Omni Reference(외부 이미지 안내) (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -367,7 +367,7 @@
 <section class="slide">
   <span class="tag">실습 · 인물 화보 포스터 ②</span>
   <h2>같은 인물로 <span class="hl">세 가지 장면</span> 만들기</h2>
-  <p>방금 만든 인물을 <b>빠른 편집</b>(또는 프롬프트 첨부 칸)에 넣고, 장면만 바꿔요.</p>
+  <p>방금 만든 인물을 <b>첨부 파일 [+] → 프롬프트로 편집</b>에 넣고, 장면만 바꿔요.</p>
   <div class="pgrid">
     <div class="prompt"><code>a man walking in the street, autumn, cinematic lighting --ar 2:3</code><button class="copy">복사</button></div>
     <div class="prompt"><code>a man holding a mug in a cozy cafe, warm morning light --ar 2:3</code><button class="copy">복사</button></div>
@@ -381,7 +381,7 @@
     <ul>
       <li>얼굴·머리 모양이 얼마나 유지되나요? 옷은 장면에 따라 바뀌나요?</li>
       <li>얼굴이 달라지면 글에 인물 특징(short black hair, in his 30s)을 <b>한 번 더</b> 적어 보세요.</li>
-      <li>뒷모습처럼 원하는 구도가 있으면, 그 구도의 사진을 <b>이미지 프롬프트</b> 칸에 함께 넣고 --iw로 조절해 보세요(예: --iw 2).</li>
+      <li>뒷모습처럼 원하는 구도가 있으면, 그 구도의 사진을 <b>첨부 파일 [+] → 영감으로 사용</b>으로 함께 넣고 --iw로 조절해 보세요(예: --iw 2).</li>
     </ul>
   </div>
 </section>
@@ -390,7 +390,7 @@
   <span class="tag">실습 · 더 해 보기</span>
   <h2>내가 만든 <span class="hl">무늬로 셔츠</span> 만들기</h2>
   <ol class="flow">
-    <li>앞에서 만든 하와이풍 무늬(--tile)를 프롬프트 첨부에 넣기</li>
+    <li>앞에서 만든 하와이풍 무늬(--tile)를 프롬프트로 편집에 넣기</li>
     <li>무늬를 입은 인물 사진을 글로 설명하기</li>
   </ol>
   <div class="prompt long"><code>A fashion photo of a young man wearing a Hawaiian shirt with this pattern, bright smile, white background --no beard</code><button class="copy">복사</button></div>
@@ -424,15 +424,16 @@
   </table>
   <div class="more">
     <p class="more-h">📖 편집기 화면에만 있는 것</p>
+    <p class="q">※ 2026년 12월 화면이 바뀌었어요. 그림을 열면 입력 칸 아래의 <b>선택 · 프레임 재구성 · 추가</b>가 편집기를 대신해요. 레이어 기능은 없어졌어요.</p>
     <ul>
       <li><b>프롬프트 제안</b>: 그림을 보고 프롬프트를 거꾸로 만들어 줘요(Describe 기능).</li>
       <li><b>직접 비율 입력</b>, <b>레이어</b>(다른 이미지를 겹쳐 넣기), <b>내보내기</b>(업스케일해서 갤러리에 저장 · 내려받기).</li>
       <li>내 컴퓨터의 사진은 <b>편집기 화면</b>에서 올리거나 이미지 주소(URL)를 붙여 넣어요. 만든 그림에서 마우스 오른쪽 → 이미지 주소 복사로 가져올 수도 있어요.</li>
-      <li>V8.1 · V8.2에서는 지우고 다시 그리기·넓히기를 앞에서 배운 <b>편집 모델</b>이 해요.</li>
+      <li>V8.1 이상에서는 지우고 다시 그리기·넓히기를 앞에서 배운 <b>편집 모델</b>이 해요.</li>
       <li>⚠️ HD 그림을 편집하면 결과가 SD 크기로 줄어요. 필요하면 업스케일로 다시 키워요.</li>
     </ul>
     <p class="q">※ 도구 이름은 실제 한국어 화면과 조금 다를 수 있어요.</p>
-    <p class="src">출처: 미드저니 공식 도움말 — Editor, Version (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Editor, Version (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -453,7 +454,7 @@
       <li>결과는 오른쪽 결과 칸에 쌓여요. 마음에 들 때까지 계속 고치고, 다 되면 아래 내보내기로 업스케일하거나 내려받아요.</li>
       <li>스마트 선택은 선택한 뒤 <b>선택 영역 지우기</b>(고른 것 지우기) 또는 <b>배경 지우기</b>(고른 것 빼고 지우기)를 꼭 눌러야 적용돼요. 초록색 선택 표시만 남아 있으면 아직 안 지워진 거예요.</li>
     </ul>
-    <p class="src">출처: 미드저니 공식 도움말 — Editor (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Editor (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -518,7 +519,7 @@
       <li>V8.2는 개인화를 특히 잘 이해하도록 만든 버전이에요. 고르는 그림을 많이 쌓을수록 좋아요.</li>
       <li>V7의 <b>기본(Global) 프로필</b>은 V8.1 · V8.2에서도 쓸 수 있어요. V8용 프로필은 따로 만들 수 있지만 V8용 기본 프로필은 아직 없어요.</li>
     </ul>
-    <p class="src">출처: 미드저니 공식 도움말 — Personalization, Version (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Personalization, Version (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -538,7 +539,7 @@
       <li>그림의 <b>내용보다 느낌</b>(색감·분위기·질감)을 보고 고르세요.</li>
       <li>시간을 들여 많이 고를수록 결과가 내 취향에 가까워져요. 수업 중엔 잠금 해제까지만 하고, 집에서 더 골라 보세요.</li>
     </ul>
-    <p class="src">출처: 미드저니 공식 도움말 — Personalization (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Personalization (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -561,7 +562,7 @@
       <li>지난 시간에 배운 --s(꾸밈 정도)가 개인화에서는 <b>내 취향을 섞는 정도</b>로도 작동해요. 낮추면 약하게, 높이면 강하게.</li>
       <li>뒤에서 배울 <b>무드보드</b>도 같은 개인화 버튼과 --p로 써요.</li>
     </ul>
-    <p class="src">출처: 미드저니 공식 도움말 — Personalization (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Personalization (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -599,10 +600,10 @@
     <ul>
       <li>바꿔 보고 싶은 부분을 <b>{ }</b> 안에 <b>쉼표</b>로 나열하면, 미드저니가 하나씩 바꿔 넣어 각각 만들어요.</li>
       <li>⚠️ <b>Fast 모드에서만</b> 돼요(Relax 모드 불가). 그리고 만들어지는 프롬프트 <b>하나하나가 Fast 시간</b>을 써요. 3개면 3번 만든 것과 같아요.</li>
-      <li>노션에는 “Turbo 모드로”라고 되어 있지만, 지금 기본 버전 <b>V8.2에서는 Turbo를 쓸 수 없어요</b>. Fast로 하면 돼요.</li>
+      <li>노션에는 “Turbo 모드로”라고 되어 있지만, <b>V8.2에서는 Turbo를 쓸 수 없었어요</b>. Fast로 하면 돼요.</li>
       <li>제출하면 “몇 개를 만들까요?” 확인이 나오는 경우가 있어요. 개수를 확인하고 진행하세요.</li>
     </ul>
-    <p class="src">출처: 미드저니 공식 도움말 — Permutations, Version (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Permutations, Version (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -627,7 +628,7 @@
       <li>묶음 안에 묶음도 넣을 수 있어요: <code>A {bird {on a pier, on a beach}, dog {on a sofa, in a truck}}</code> → 4개.</li>
       <li>쉼표를 글자 그대로 쓰고 싶으면 앞에 <b>\</b>를 붙여요.</li>
     </ul>
-    <p class="src">출처: 미드저니 공식 도움말 — Permutations (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Permutations (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -636,14 +637,14 @@
   <h2>비율 · 장소 비교를 <span class="hl">한 번에</span></h2>
   <div class="label muted">같은 그림을 여러 비율로 (SNS 정사각 · 인스타 세로 · 유튜브 가로)</div>
   <div class="prompt"><code>A beautiful flower garden, cinematic photography --ar {1:1, 4:5, 16:9}</code><button class="copy">복사</button></div>
-  <div class="label muted mt">같은 인물을 여러 장소에 (앞에서 만든 인물을 프롬프트 첨부에 넣고)</div>
+  <div class="label muted mt">같은 인물을 여러 장소에 (앞에서 만든 인물을 프롬프트로 편집에 넣고)</div>
   <div class="prompt"><code>a man standing in the {city, beach, forest, desert}</code><button class="copy">복사</button></div>
   <figure class="ph" data-src="images/05일차_21_퍼뮤테이션_장소.png" data-label="같은 인물 × 도시 · 해변 · 숲 · 사막"></figure>
   <div class="more">
     <p class="more-h">📖 자세히</p>
     <ul>
       <li>파라미터 자리에도 { }를 쓸 수 있어요: <code>--ar {1:1, 4:5, 16:9}</code>, <code>--s {0, 250, 1000}</code>.</li>
-      <li>프롬프트 첨부·스타일 참고·이미지 프롬프트에 이미지를 넣은 채로도 돼요. 같은 인물·같은 스타일로 여러 장면을 한 번에 비교할 수 있어요.</li>
+      <li>프롬프트로 편집·스타일 참고·이미지 프롬프트에 이미지를 넣은 채로도 돼요. 같은 인물·같은 스타일로 여러 장면을 한 번에 비교할 수 있어요.</li>
       <li>Basic 요금제는 최대 4개라서 위 예시도 장소를 <b>4개</b>로 맞췄어요.</li>
     </ul>
   </div>
@@ -668,7 +669,7 @@
       <li>무드보드는 개인화의 한 종류라서, <b>개인화 프로필과 동시에</b> 쓸 수 있어요.</li>
       <li>⚠️ 무드보드는 <b>--sw</b>, <b>--sv</b>와 함께 쓸 수 없어요.</li>
     </ul>
-    <p class="src">출처: 미드저니 공식 도움말 — Moodboards (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Moodboards (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -695,7 +696,7 @@
       <li>무드보드를 지워도 이미 만든 코드는 계속 쓸 수 있어요. 이름 바꾸기·지우기는 무드보드의 ⋯ 버튼에서.</li>
     </ul>
     <p class="q">※ 버튼 이름은 실제 한국어 화면과 다를 수 있어요.</p>
-    <p class="src">출처: 미드저니 공식 도움말 — Moodboards (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Moodboards (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -740,7 +741,7 @@
       <li>⚠️ 단계마다 만들어지는 <b>미리보기 그림이 Fast 시간</b>을 써요. 프롬프트 끝에 <code>--draft</code>를 붙이면 시간을 아낄 수 있어요.</li>
       <li>미리보기는 <b>V7</b>로 만들어져요. 예전 버전 프롬프트에 V7과 안 맞는 파라미터가 있으면 빼야 해요.</li>
     </ul>
-    <p class="src">출처: 미드저니 공식 도움말 — Style Creator (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Style Creator (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -767,7 +768,7 @@
       <li>미리보기 그림과 코드는 모두 <b>만들기</b> 화면에 저장돼요. 단계마다 코드가 따로 있어요.</li>
       <li>마음에 드는 결과에 <b>하트(좋아요)</b>를 눌러 두면 정리 화면에서 좋아요로 걸러 쉽게 찾을 수 있어요.</li>
     </ul>
-    <p class="src">출처: 미드저니 공식 도움말 — Style Creator (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Style Creator (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -791,7 +792,7 @@
       <li>폴더 이름은 겹치지 않게. 폴더 옆 숫자는 들어 있는 그림 수예요.</li>
       <li>이 수업용 폴더를 하나 만들어 두면 8회 캡스톤 그림을 모으기 좋아요.</li>
     </ul>
-    <p class="src">출처: 미드저니 공식 도움말 — Using Folders, Organizing Your Creations (2026년 12월 2일 확인)</p>
+    <p class="src">출처: 미드저니 공식 도움말 — Using Folders, Organizing Your Creations (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -815,7 +816,7 @@
       <li>해지 위약금은 없어요. 구독이 끝나도 midjourney.com에서 내 그림을 계속 볼 수 있어요.</li>
       <li>환불은 따로 정해진 조건이 있어요. 필요하면 공식 도움말 Requesting a Refund를 확인하세요.</li>
     </ul>
-        <p class="src">출처: 미드저니 공식 도움말 — Canceling Your Subscription, Turning Off Automatic Renewals (2026년 12월 2일 확인)</p>
+        <p class="src">출처: 미드저니 공식 도움말 — Canceling Your Subscription, Turning Off Automatic Renewals (2026년 12월 2일 확인, 화면 이름은 12월 24일 확인)</p>
   </div>
 </section>
 
@@ -823,7 +824,7 @@
   <span class="tag">오늘 정리</span>
   <h2>오늘 꼭 기억할 세 가지</h2>
   <ul class="sum">
-    <li>같은 인물·물건은 <b>프롬프트 첨부</b>(최대 4장). AI가 잘못 알아본 건 <span class="hl">이름을 불러</span> 주기.</li>
+    <li>같은 인물·물건은 <b>프롬프트로 편집</b>(최대 4장). AI가 잘못 알아본 건 <span class="hl">이름을 불러</span> 주기.</li>
     <li><b>편집기</b>는 지운 곳만 다시 그려요. 배경을 바꾸려면 배경을 깔끔하게 지우기(스마트 선택).</li>
     <li>스타일 통일은 <b>개인화</b>(내 취향) · <b>무드보드</b>(모은 이미지) · <b>스타일 생성기</b>(--sref 코드). 여러 버전은 <b>{ }</b>로 한 번에.</li>
   </ul>

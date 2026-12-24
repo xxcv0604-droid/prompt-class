@@ -248,7 +248,7 @@
   <ul class="check">
     <li><span class="box"></span><div>브랜드 기획표<small>챗GPT · 브랜드 소개 · 타깃 · 디자인 방향 · 슬로건</small></div></li>
     <li><span class="box"></span><div>제품 이미지 1장<small>미드저니 · 개인화·무드보드·스타일 코드 중 하나 적용</small></div></li>
-    <li><span class="box"></span><div>패키지 또는 상세페이지 이미지 2장 이상<small>미드저니 · 이미지 참고 또는 프롬프트 첨부</small></div></li>
+    <li><span class="box"></span><div>패키지 또는 상세페이지 이미지 2장 이상<small>미드저니 · 이미지 참고 또는 프롬프트로 편집</small></div></li>
     <li><span class="box"></span><div>홍보 포스터 1장<small>챗GPT 이미지 · 한글 문구</small></div></li>
     <li><span class="box"></span><div>광고 영상 1개 (10~15초)<small>클링 · 720p로 먼저</small></div></li>
   </ul>
@@ -400,7 +400,7 @@
 <section class="slide">
   <span class="tag">미드저니 시안 ② 패키지</span>
   <h2>제품 이미지를 참고로 <span class="hl">패키지 시안</span></h2>
-  <p>1단계 제품 이미지를 <b>이미지 프롬프트</b> 칸에 넣고 --iw로 조절해요.</p>
+  <p>1단계 제품 이미지를 <b>첨부 파일 [+] → 영감으로 사용</b>에 넣고 --iw로 조절해요.</p>
   <div class="prompt long"><code>Luxury perfume packaging box design, champagne gold and ivory paper box with embossed botanical line pattern, the perfume bottle standing beside the box, soft studio lighting, beige background, premium product photography --ar 4:5 --iw 1</code><button class="copy">복사</button></div>
   <div class="row mt">
     <div class="col"><figure class="ph" data-src="images/08일차_09_패키지_iw05.png" data-label="패키지 --iw 0.5"></figure><p class="muted small" style="text-align:center">--iw 0.5</p></div>
@@ -410,7 +410,7 @@
     <p class="more-h">📖 어떤 칸에 넣을까?</p>
     <ul>
       <li><b>이미지 프롬프트 + --iw</b>(노션 방식): 제품의 색·분위기를 참고해 자유롭게 새 패키지를 떠올려요. --iw를 0.5 · 1 · 2로 바꿔 비교하세요.</li>
-      <li><b>프롬프트 첨부</b>(5회): 병 모양을 <b>그대로</b> 유지하고 싶을 때. “이 향수병 옆에 어울리는 상자”처럼 써요.</li>
+      <li><b>프롬프트로 편집</b>(5회): 병 모양을 <b>그대로</b> 유지하고 싶을 때. “이 향수병 옆에 어울리는 상자”처럼 써요.</li>
       <li><b>스타일 참고</b>: 병은 바꾸지 않고 <b>느낌만</b> 맞추고 싶을 때.</li>
     </ul>
   </div>
@@ -543,7 +543,7 @@
       <li>그림을 만들기 <b>전에</b> 최종 인쇄 크기를 확인하세요. 비율이 다르면 인쇄할 때 잘리거나 늘어나요.</li>
       <li>미드저니는 최대 <b>14:1</b>까지 돼요. 단 <b>HD는 4:1까지</b>라서 현수막처럼 아주 긴 비율은 SD로 만들어요.</li>
       <li>A4·A3·A2 같은 A 용지는 모두 같은 비율(1 : 1.414)이라 <code>--ar 70:99</code> 하나로 맞출 수 있어요.</li>
-      <li>비율을 나중에 바꿔야 하면 4회 <b>확장</b>이나 5회 <b>편집기</b>로 캔버스를 넓혀요.</li>
+      <li>비율을 나중에 바꿔야 하면 4회 <b>확장</b>이나 5회 <b>편집 도구(프레임 재구성)</b>로 캔버스를 넓혀요.</li>
     </ul>
     <p class="src">출처: 미드저니 공식 도움말 — Version(최대 비율) (2026년 12월 2일 확인)</p>
   </div>
@@ -572,8 +572,8 @@
     <p class="more-h">📖 계산해 보기 — A2 포스터를 150 DPI로</p>
     <ul>
       <li>가로 42 ÷ 2.54 × 150 ≈ <b>2,480픽셀</b>, 세로 59.4 ÷ 2.54 × 150 ≈ <b>3,508픽셀</b>이 필요해요.</li>
-      <li>미드저니 V8.2 그림은 업스케일해도 세로 2:3 기준 약 <b>1,792 × 2,688</b>, HD는 긴 쪽 약 <b>2,048</b>픽셀이에요(4회 표). 그대로는 조금 모자라요.</li>
-      <li>그래서 크게 인쇄할 땐 <b>다른 업스케일 도구</b>로 더 키우거나, 인쇄업체에 필요한 해상도를 먼저 물어보세요. 보는 거리가 먼 현수막은 낮은 DPI로도 괜찮아요.</li>
+      <li>미드저니 <b>4K 업스케일</b>은 세로 2:3 기준 <b>3,584 × 5,376</b>픽셀이에요(4회 표). A2 150 DPI에는 충분해요. 업스케일하지 않으면(896 × 1,344, HD 1,792 × 2,688) 모자라요.</li>
+      <li>그래서 인쇄할 그림은 먼저 4K로 키우고, 더 크게 인쇄할 땐 <b>다른 업스케일 도구</b>를 쓰거나, 인쇄업체에 필요한 해상도를 먼저 물어보세요. 보는 거리가 먼 현수막은 낮은 DPI로도 괜찮아요.</li>
       <li>※ 출력 크기, 보는 거리, 인쇄업체 기준에 따라 달라요.</li>
     </ul>
   </div>
@@ -628,7 +628,7 @@
       <tr><th>2</th><td>기법 6가지(역할·맥락·예시·바로·단계별·순서대로) · 파일·검색·이미지</td></tr>
       <tr><th>3</th><td>미드저니 가입 · 첫 그림 · 짧고 분명하게 · 7가지 항목 · 조명·구도·분위기</td></tr>
       <tr><th>4</th><td>다듬기 · 파라미터 · 이미지 참고 · 스타일 참고</td></tr>
-      <tr><th>5</th><td>프롬프트 첨부 · 편집기 · 개인화 · 퍼뮤테이션 · 무드보드 · 스타일 생성기</td></tr>
+      <tr><th>5</th><td>프롬프트로 편집 · 편집기 · 개인화 · 퍼뮤테이션 · 무드보드 · 스타일 생성기</td></tr>
       <tr><th>6</th><td>클링 · 영상 프롬프트(카메라) · 그림 움직이기 · 옴니 레퍼런스</td></tr>
       <tr><th>7</th><td>툴박스 · 주체 라이브러리 · 멀티샷 · 키프레임 · 15초 영상 화보</td></tr>
       <tr><th>8</th><td>캡스톤 — 챗GPT + 미드저니 + 클링으로 나만의 브랜드</td></tr>
