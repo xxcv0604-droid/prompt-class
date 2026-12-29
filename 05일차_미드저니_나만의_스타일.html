@@ -893,8 +893,9 @@
     img.onload = () => { f.classList.remove('empty'); f.appendChild(img); updateHint(); };
     img.onerror = () => {
       if (f.dataset.embed && !img.dataset.fb) { img.dataset.fb = 1; img.src = f.dataset.embed; return; }
-      f.classList.add('empty');
-      f.innerHTML = '<b>📷 ' + f.dataset.label + '</b><span>이 자리에 넣을 파일: ' + f.dataset.src + '</span>';
+      // 그림이 아직 없으면 자리와 설명을 숨김
+      (f.closest('.col') || f.closest('figure') || f).style.display = 'none';
+      updateHint();
     };
     img.src = f.dataset.src;
   });
